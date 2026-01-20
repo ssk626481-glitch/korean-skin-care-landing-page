@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K•SKIN | Your Path to Perfect Glass Skin</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        peach: {
+                            50: '#FFF5F0',
+                            100: '#FFE8DC',
+                            200: '#FCD7C4',
+                            400: '#F4A58A',
+                            600: '#D4745C',
+                        },
+                        sage: {
+                            50: '#F1F7F5',
+                            100: '#E2EEEA',
+                            400: '#A3D1C1',
+                            600: '#7AB09E',
+                        },
+                        brandBlack: '#1A1A1A',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'slow-float': 'float 8s ease-in-out infinite',
+                        'reveal': 'reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(1deg)' },
+                        },
+                        reveal: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF5F0;
+            color: #2D2D2D;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .animate-reveal {
+            opacity: 0;
+            animation: reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .phone-mockup {
+            filter: drop-shadow(0 30px 60px rgba(212, 116, 92, 0.2));
+            animation: float 6s ease-in-out infinite;
+        }
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 116, 92, 0.1);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- React and Libraries via CDN -->
+    <script type="module">
+        import React, { useState, useEffect } from 'https://esm.sh/react@18.2.0';
+        import ReactDOM from 'https://esm.sh/react-dom@18.2.0/client';
+        import { 
+            Sparkles, Download, Star, Quote, Menu, X, 
+            ShieldCheck, Zap, Moon, Droplets, Lock, FileText, 
+            Smartphone, Heart, CheckCircle2, ChevronRight
+        } from 'https://esm.sh/lucide-react@0.244.0';
+
+        // --- CONFIGURATION ---
+        // Yahan apni APK file ka sahi link daalein
+        const APK_URL = "https://example.com/korean-skincare-v1.apk"; 
+
+        const Navbar = () => {
+            const [isScrolled, setIsScrolled] = useState(false);
+            const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => setIsScrolled(window.scrollY > 20);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            return React.createElement('nav', {
+                className: `fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${isScrolled ? 'py-4 glass shadow-sm' : 'py-8 bg-transparent'}`
+            }, 
+                React.createElement('div', { className: 'container mx-auto px-8 flex items-center justify-between' },
+                    React.createElement('a', { href: '#', className: 'flex items-center gap-2 group' },
+                        React.createElement(Sparkles, { className: 'text-peach-600 w-5 h-5 transition-transform group-hover:rotate-12' }),
+                        React.createElement('span', { className: 'font-serif text-xl font-bold tracking-[0.1em] text-brandBlack' }, 'K•SKIN')
+                    ),
+                    React.createElement('div', { className: 'hidden md:flex items-center gap-10' },
+                        ['Benefits', 'Rituals', 'Reviews'].map(name => 
+                            React.createElement('a', { 
+                                key: name, 
+                                href: `#${name.toLowerCase()}`, 
+                                className: 'text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500 hover:text-peach-600 transition-colors' 
+                            }, name)
+                        ),
+                        React.createElement('a', { 
+                            href: APK_URL, 
+                            className: 'px-8 py-3 bg-peach-600 text-white rounded-full text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-brandBlack transition-all shadow-lg hover:shadow-peach-100' 
+                        }, 'Download App')
+                    ),
+                    React.createElement('button', { 
+                        className: 'md:hidden text-brandBlack p-2', 
+                        onClick: () => setIsMobileMenuOpen(!isMobileMenuOpen) 
+                    }, isMobileMenuOpen ? React.createElement(X) : React.createElement(Menu))
+                ),
+                isMobileMenuOpen && React.createElement('div', { 
+                    className: 'md:hidden glass absolute top-full left-0 right-0 py-10 flex flex-col items-center gap-6 shadow-2xl animate-reveal' 
+                },
+                    ['Benefits', 'Rituals', 'Reviews'].map(name => 
+                        React.createElement('a', { 
+                            key: name, 
+                            href: `#${name.toLowerCase()}`, 
+                            className: 'text-sm font-bold uppercase tracking-widest text-brandBlack',
+                            onClick: () => setIsMobileMenuOpen(false)
+                        }, name)
+                    ),
+                    React.createElement('a', { 
+                        href: APK_URL, 
+                        className: 'w-64 text-center py-4 bg-peach-600 text-white rounded-full text-xs font-bold uppercase tracking-widest shadow-xl',
+                        onClick: () => setIsMobileMenuOpen(false)
+                    }, 'Download APK')
+                )
+            );
+        };
+
+        const Hero = () => (
+            React.createElement('section', { className: 'relative pt-40 pb-20 md:pt-56 md:pb-40 px-8 overflow-hidden' },
+                React.createElement('div', { className: 'container mx-auto max-w-7xl' },
+                    React.createElement('div', { className: 'grid md:grid-cols-2 gap-16 items-center' },
+                        React.createElement('div', { className: 'text-left animate-reveal' },
+                            React.createElement('div', { className: 'inline-flex items-center gap-2 px-4 py-1.5 bg-white rounded-full mb-8 shadow-sm border border-peach-100' },
+                                React.createElement(Sparkles, { className: 'text-peach-600 w-4 h-4' }),
+                                React.createElement('span', { className: 'text-peach-600 font-bold text-[10px] uppercase tracking-[0.3em]' }, 'The Path to Glass Skin ✨')
+                            ),
+                            React.createElement('h1', { className: 'font-serif text-5xl md:text-7xl font-bold leading-tight mb-8 text-brandBlack' }, 
+                                'Achieve the ', React.createElement('br'), React.createElement('span', { className: 'italic text-peach-400' }, 'K-Beauty Glow.')
+                            ),
+                            React.createElement('p', { className: 'text-lg text-gray-500 leading-relaxed mb-12 max-w-lg font-light tracking-wide' }, 
+                                'Master the 10-step Korean skincare ritual. Personalized morning and night routines designed to transform your skin into radiant glass.'
+                            ),
+                            React.createElement('div', { className: 'flex flex-col sm:flex-row gap-5' },
+                                React.createElement('a', { 
+                                    href: APK_URL, 
+                                    className: 'flex items-center justify-center gap-3 px-10 py-5 bg-brandBlack text-white rounded-2xl font-bold text-sm uppercase tracking-widest hover:bg-peach-600 transition-all shadow-2xl hover:scale-105 active:scale-95' 
+                                }, 
+                                    React.createElement(Download, { size: 18 }), 
+                                    React.createElement('span', null, 'Download APK')
+                                ),
+                                React.createElement('a', { 
+                                    href: '#rituals', 
+                                    className: 'flex items-center justify-center gap-3 px-10 py-5 bg-white text-brandBlack border border-peach-100 rounded-2xl font-bold text-sm uppercase tracking-widest hover:bg-peach-50 transition-all' 
+                                }, 'See Rituals')
+                            )
+                        ),
+                        React.createElement('div', { className: 'relative animate-reveal [animation-delay:300ms]' },
+                            React.createElement('div', { className: 'absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-peach-100 rounded-full blur-[100px] opacity-40' }),
+                            React.createElement('img', { 
+                                src: 'https://images.unsplash.com/photo-1596462502278-27bfad450216?auto=format&fit=crop&q=80&w=800', 
+                                className: 'phone-mockup w-full max-w-[400px] mx-auto rounded-[3rem] border-8 border-white shadow-2xl grayscale-[0.1]',
+                                alt: 'App UI Preview'
+                            })
+                        )
+                    )
+                )
+            )
+        );
+
+        const Features = () => {
+            const items = [
+                { title: 'Personalized Rituals 🌙', desc: 'Custom morning and night routines tailored to your skin type.', icon: React.createElement(Moon, { className: 'text-indigo-400' }) },
+                { title: 'Step-by-Step 🧴', desc: 'Detailed instructions for double cleansing, toning, and layering.', icon: React.createElement(Droplets, { className: 'text-blue-400' }) },
+                { title: 'Track Progress 📈', desc: 'Monitor your transformation with daily checklists and photos.', icon: React.createElement(CheckCircle2, { className: 'text-green-400' }) },
+                { title: 'Expert Tips 🍚', desc: 'Access K-beauty secrets like rice water glow and oil massage.', icon: React.createElement(Zap, { className: 'text-amber-400' }) },
+            ];
+            return React.createElement('section', { id: 'benefits', className: 'py-32 bg-white' },
+                React.createElement('div', { className: 'container mx-auto px-8' },
+                    React.createElement('div', { className: 'text-center mb-20' },
+                        React.createElement('p', { className: 'text-peach-600 font-bold text-[10px] uppercase tracking-[0.4em] mb-4' }, 'Features'),
+                        React.createElement('h2', { className: 'font-serif text-4xl md:text-5xl font-bold text-brandBlack' }, 'Everything You Need for Glass Skin')
+                    ),
+                    React.createElement('div', { className: 'grid md:grid-cols-4 gap-8' },
+                        items.map((it, i) => React.createElement('div', { key: i, className: 'step-card p-10 rounded-[2.5rem] bg-peach-50/50 border border-transparent transition-all text-center' },
+                            React.createElement('div', { className: 'w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-sm' }, it.icon),
+                            React.createElement('h3', { className: 'text-lg font-bold text-brandBlack mb-4' }, it.title),
+                            React.createElement('p', { className: 'text-sm text-gray-500 font-light leading-relaxed' }, it.desc)
+                        ))
+                    )
+                )
+            );
+        };
+
+        const HowItWorks = () => (
+            React.createElement('section', { id: 'rituals', className: 'py-32 bg-peach-100/30' },
+                React.createElement('div', { className: 'container mx-auto px-8 max-w-5xl' },
+                    React.createElement('div', { className: 'text-center mb-24' },
+                        React.createElement('h2', { className: 'font-serif text-4xl md:text-6xl font-bold text-brandBlack mb-6' }, '3 Steps to Glow'),
+                        React.createElement('p', { className: 'text-gray-500' }, 'Achieving radiant skin has never been simpler.')
+                    ),
+                    React.createElement('div', { className: 'grid md:grid-cols-3 gap-16' },
+                        [
+                            { step: '01', title: 'Profile', text: 'Answer a few questions about your skin concerns.', icon: '✍️' },
+                            { step: '02', title: 'Ritual', text: 'Follow your personalized 10-step guide daily.', icon: '🧴' },
+                            { step: '03', title: 'Glow', text: 'Track your results and achieve glass skin.', icon: '✨' }
+                        ].map((item, i) => React.createElement('div', { key: i, className: 'relative text-center' },
+                            React.createElement('div', { className: 'text-9xl font-serif font-bold text-peach-200/40 absolute -top-16 left-1/2 -translate-x-1/2 -z-10' }, item.step),
+                            React.createElement('div', { className: 'text-5xl mb-8' }, item.icon),
+                            React.createElement('h3', { className: 'text-2xl font-bold text-brandBlack mb-4' }, item.title),
+                            React.createElement('p', { className: 'text-gray-500 font-light' }, item.text)
+                        ))
+                    )
+                )
+            )
+        );
+
+        const Testimonials = () => (
+            React.createElement('section', { id: 'reviews', className: 'py-32 bg-white' },
+                React.createElement('div', { className: 'container mx-auto px-8 max-w-4xl text-center' },
+                    React.createElement(Quote, { className: 'text-peach-200 w-16 h-16 mx-auto mb-10 opacity-60' }),
+                    React.createElement('h2', { className: 'font-serif text-3xl md:text-4xl leading-relaxed text-brandBlack italic mb-12' }, 
+                        '"This app changed my life. The rice water ritual and the double cleansing guide gave me the glow I always wanted but never knew how to get!"'
+                    ),
+                    React.createElement('div', { className: 'flex flex-col items-center' },
+                        React.createElement('div', { className: 'w-20 h-20 rounded-full bg-peach-100 mb-4 overflow-hidden shadow-lg' }, 
+                            React.createElement('img', { src: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200', className: 'w-full h-full object-cover' })
+                        ),
+                        React.createElement('p', { className: 'font-bold text-brandBlack tracking-widest uppercase text-xs' }, 'Emily Watson'),
+                        React.createElement('p', { className: 'text-peach-600 text-[10px] mt-1' }, 'Verified User • 5 Stars ★★★★★')
+                    )
+                )
+            )
+        );
+
+        const Footer = () => (
+            React.createElement('footer', { className: 'bg-brandBlack py-24 text-white px-8' },
+                React.createElement('div', { className: 'container mx-auto max-w-6xl' },
+                    React.createElement('div', { className: 'grid md:grid-cols-3 gap-16 mb-20' },
+                        React.createElement('div', null,
+                            React.createElement('div', { className: 'flex items-center gap-2 mb-8' },
+                                React.createElement(Sparkles, { className: 'text-peach-400 w-5 h-5' }),
+                                React.createElement('span', { className: 'font-serif text-2xl font-bold tracking-[0.1em]' }, 'K•SKIN')
+                            ),
+                            React.createElement('p', { className: 'text-gray-400 font-light leading-relaxed' }, 
+                                'Bringing the sophisticated secrets of Korean skincare to your fingertips. Achieve the glass skin glow you deserve.'
+                            )
+                        ),
+                        React.createElement('div', null,
+                            React.createElement('h4', { className: 'font-bold uppercase tracking-widest text-xs mb-8 text-peach-400' }, 'Quick Links'),
+                            React.createElement('div', { className: 'flex flex-col gap-4 text-gray-400 text-sm' },
+                                ['Benefits', 'Rituals', 'Reviews'].map(link => React.createElement('a', { key: link, href: `#${link.toLowerCase()}`, className: 'hover:text-white transition-colors' }, link))
+                            )
+                        ),
+                        React.createElement('div', null,
+                            React.createElement('h4', { className: 'font-bold uppercase tracking-widest text-xs mb-8 text-peach-400' }, 'Join the Journey'),
+                            React.createElement('a', { 
+                                href: APK_URL, 
+                                className: 'inline-flex items-center gap-2 px-8 py-4 bg-peach-600 text-white rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-brandBlack transition-all' 
+                            }, 
+                                React.createElement(Download, { size: 16 }),
+                                'Download APK'
+                            )
+                        )
+                    ),
+                    React.createElement('div', { className: 'pt-12 border-t border-white/10 text-center text-gray-500 text-[10px] uppercase tracking-[0.3em]' }, 
+                        `© ${new Date().getFullYear()} Korean Skin-care • K•SKIN Rituals • All Rights Reserved`
+                    )
+                )
+            )
+        );
+
+        const App = () => React.createElement('div', null,
+            React.createElement(Navbar),
+            React.createElement(Hero),
+            React.createElement(Features),
+            React.createElement(HowItWorks),
+            React.createElement(Testimonials),
+            React.createElement(Footer)
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(App));
+    </script>
+</body>
+</html>
